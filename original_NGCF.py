@@ -469,6 +469,8 @@ if __name__ == '__main__':
     start = time.time()
 
     row_memory_time_complexity = []
+    
+    overall_peak_ram = 0
     for epoch in range(args.epoch):
 
         print(f"Total epochs: {args.epoch}")
@@ -490,14 +492,23 @@ if __name__ == '__main__':
             mf_loss += batch_mf_loss
             emb_loss += batch_emb_loss
             reg_loss += batch_reg_loss
+        
 
         epoch_time = time.time() - start_time
-        mem = process.memory_info().rss / (1024 ** 2)   # in MB
-        row_memory_time_complexity.append([epoch+1, epoch_time, mem])
-        print(f"Epoch {epoch+1}: time={epoch_time:.2f}s, memory={mem:.2f} MB")    
+        mem_info = process.memory_info()
+        current_ram = mem_info.rss
+        peak_ram = mem_info.peak_wset   # Windows peak working set
 
-    row_memory_time_complexity = pd.DataFrame(row_memory_time_complexity, columns = ["Epoch", "Epoch time(s)", "Memory (MB)"])
+        overall_peak_ram = max(overall_peak_ram, peak_ram)
+        current_ram = current_ram / (1024**2)
+        peak_ram = peak_ram / (1024**2)
+        
+        print(f"  Current RAM: {current_ram:.2f} MB")
+        print(f"  Peak RAM so far: {peak_ram:.2f} MB")
+        row_memory_time_complexity.append([epoch+1, epoch_time, current_ram, peak_ram])
+        
 
+    row_memory_time_complexity = pd.DataFrame(row_memory_time_complexity, columns = ["Epoch", "Epoch time(s)", "Current_ram (MB)", "Peak RAM (MB)"])
     training_time = time.time() - start
     start = time.time()
     users_to_test = list(data_generator.test_set.keys())

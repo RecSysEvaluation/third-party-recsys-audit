@@ -4,7 +4,7 @@ import pandas as pd
 from helper_functions import *
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--model_name", type=str, default="recbole", help="original_ngcf, " \
+parser.add_argument("--model_name", type=str, default="elliot", help="original_ngcf, " \
 "original_lightgcn, daisyrec, recbole, elliot")
 parser.add_argument("--top_k", type=int, nargs="+", default=[20])
 args = parser.parse_args()
@@ -195,6 +195,14 @@ elif args.model_name == "daisyrec":
     formating2("YELP2018 SAMPLE SIZE 500")
     calculate_recomm(recomm_file, args.top_k)
 
+    path = "results/daisyrec/lightgcn/yelp2018/sampling_1000/"
+    path = Path(path)
+    recomm_file = pd.read_csv(path / "prediction_files.txt", sep = "\t")
+    recomm_file["user_ground_truths"] = recomm_file["user_ground_turth"]
+    recomm_file["user_top_k_prediction"] = recomm_file["predictions"]
+    formating2("YELP2018 SAMPLE SIZE 1000")
+    calculate_recomm(recomm_file, args.top_k)
+
     path = "results/daisyrec/lightgcn/yelp2018/sampling_38048/"
     path = Path(path)
     recomm_file = pd.read_csv(path / "prediction_files.txt", sep = "\t")
@@ -233,6 +241,23 @@ elif args.model_name == "recbole":
     path = Path(path)
     recomm_file = pd.read_csv(path / "recommendation_files.csv", sep = "\t")
     formating2("GOWALLA FULL EVALUATION")
+    calculate_recomm(recomm_file, args.top_k)
+    line = "=" * 45
+    print(line)
+    
+    # YELP2018
+    path = "RecBole/results/LightGCN/yelp2018/"
+    path = Path(path)
+    recomm_file = pd.read_csv(path / "recommendation_files.csv", sep = "\t")
+    formating2("YELP2018 FULL EVALUATION")
+    calculate_recomm(recomm_file, args.top_k)
+    line = "=" * 45
+
+    # AMAZON-BOOK
+    path = "RecBole/results/LightGCN/amazon-book/"
+    path = Path(path)
+    recomm_file = pd.read_csv(path / "recommendation_files.csv", sep = "\t")
+    formating2("AMAZON-BOOK FULL EVALUATION")
     calculate_recomm(recomm_file, args.top_k)
     line = "=" * 45
     print(line)
@@ -302,12 +327,12 @@ elif args.model_name == "elliot":
     calculate_recomm(recomm_file, args.top_k)
 
 
-    path = "elliot/results/ngcf/amazon_book/"
+    path = "elliot/results/lightgcn/amazon_book/"
     path = Path(path)
     recomm_file = pd.read_csv(path / "recommendation_files.tsv", sep = "\t")
     predictions = recomm_file.groupby("UserID")["ItemID"].apply(list)
 
-    path = "elliot/data/ngcf/amazon-book/"
+    path = "elliot/data/lightgcn/amazon-book/"
     path = Path(path)
     turth_df = pd.read_csv(path / "test.tsv", sep = "\t")
     turth_values = turth_df.groupby("UserID")["ItemID"].apply(list)

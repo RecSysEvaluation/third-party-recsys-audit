@@ -13,7 +13,7 @@ mess_dropout: 0.1
 lr: 0.0005
 reg_1: 0.0001
 reg_2: 0.0001
-epochs: 200
+epochs: 30
 hidden_size_list: [64,64,64]
 
 

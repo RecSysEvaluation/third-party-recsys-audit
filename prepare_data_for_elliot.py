@@ -1,6 +1,7 @@
 import pandas as pd
 from pathlib import Path
 import os
+from helper_functions import *
 
 def training_data(path):
     train_dict = dict()
@@ -29,16 +30,18 @@ def training_data(path):
 def testing_data(path):
     test = "test.txt"
     test_dict = dict()
-    try:
-        with open(path) as f:
+    with open(path) as f:
             for l in f.readlines():
-                if len(l) > 0:
-                    l = l.strip('\n').split(' ')
-                    items = [int(i) for i in l[1:]]
-                    uid = int(l[0])
-                    test_dict[uid] = items
-    except:
-        print(f"A user do not have items in the test data {l}")
+                try:
+                    if len(l) > 0:
+                        l = l.strip('\n').split(' ')
+                        items = [int(i) for i in l[1:]]
+                        uid = int(l[0])
+                        test_dict[uid] = items
+                except:
+                    print(f"A user do not have items in the test data {l}") 
+    
+    
     test_df = (
         pd.Series(test_dict, name="ItemID")
         .explode()
@@ -68,6 +71,10 @@ path.mkdir(parents=True, exist_ok=True)
 train_df.to_csv(path / "train.tsv", sep = "\t", index = False)
 test_df.to_csv(path / "test.tsv", sep = "\t", index = False)
 
+train_users = len(train_df.UserID.unique())
+test_users = len(test_df.UserID.unique())
+print_dataset_info( train_users , test_users,   dataset_name = "GOWALLA")
+
 ######## AMAZON-BOOK NGCF
 path = "ngcf_data/amazon-book"
 path = Path(path)
@@ -79,7 +86,9 @@ path.mkdir(parents=True, exist_ok=True)
 
 train_df.to_csv(path / "train.tsv", sep = "\t", index = False)
 test_df.to_csv(path / "test.tsv", sep = "\t", index = False)
-
+train_users = len(train_df.UserID.unique())
+test_users = len(test_df.UserID.unique())
+print_dataset_info( train_users , test_users,   dataset_name = "AMAZON-BOOK")
 
 
 print("\n" + "★"*44)
@@ -99,6 +108,10 @@ path.mkdir(parents=True, exist_ok=True)
 train_df.to_csv(path / "train.tsv", sep = "\t", index = False)
 test_df.to_csv(path / "test.tsv", sep = "\t", index = False)
 
+train_users = len(train_df.UserID.unique())
+test_users = len(test_df.UserID.unique())
+print_dataset_info( train_users , test_users,   dataset_name = "GOWALLA")
+
 
 ########## LIGHTGCN AMAZON-BOOK
 path = "lightgcn_data/amazon-book"
@@ -111,6 +124,10 @@ path.mkdir(parents=True, exist_ok=True)
 
 train_df.to_csv(path / "train.tsv", sep = "\t", index = False)
 test_df.to_csv(path / "test.tsv", sep = "\t", index = False)
+
+train_users = len(train_df.UserID.unique())
+test_users = len(test_df.UserID.unique())
+print_dataset_info( train_users , test_users,   dataset_name = "AMAZON-BOOK")
 
 
 ############ LIGHTGCN YELP2018 
@@ -125,6 +142,9 @@ path.mkdir(parents=True, exist_ok=True)
 train_df.to_csv(path / "train.tsv", sep = "\t", index = False)
 test_df.to_csv(path / "test.tsv", sep = "\t", index = False)
 
+train_users = len(train_df.UserID.unique())
+test_users = len(test_df.UserID.unique())
+print_dataset_info( train_users , test_users,   dataset_name = "YELP2018")
 
 
 

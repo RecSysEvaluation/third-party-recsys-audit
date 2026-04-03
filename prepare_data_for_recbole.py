@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-    
+from helper_functions import *
 
 def training_data(path):
     train_dict = dict()
@@ -74,12 +74,15 @@ train_df.to_csv(path / train_name, sep = "\t", index = False)
 test_df.to_csv(path / valid_name, sep = "\t", index = False)
 test_df.to_csv(path / test_name, sep = "\t", index = False)
 
+train_users = len(train_df["user_id:token"].unique())
+test_users = len(test_df["user_id:token"].unique())
+print_dataset_info( train_users , test_users,   dataset_name = "GOWALLA")
 
 
 ######## AMAZON-BOOK NGCF
-train_name = "amazonbook.train.inter"
-valid_name = "amazonbook.valid.inter"
-test_name = "amazonbook.test.inter"
+train_name = "amazon-book.train.inter"
+valid_name = "amazon-book.valid.inter"
+test_name = "amazon-book.test.inter"
 
 
 path = "ngcf_data/amazon-book"
@@ -94,6 +97,9 @@ train_df.to_csv(path / train_name, sep = "\t", index = False)
 test_df.to_csv(path / valid_name, sep = "\t", index = False)
 test_df.to_csv(path / test_name, sep = "\t", index = False)
 
+train_users = len(train_df["user_id:token"].unique())
+test_users = len(test_df["user_id:token"].unique())
+print_dataset_info( train_users , test_users,   dataset_name = "AMAZON-BOOK")
 
 
 print("\n" + "★"*44)
@@ -118,11 +124,14 @@ train_df.to_csv(path / train_name, sep = "\t", index = False)
 test_df.to_csv(path / valid_name, sep = "\t", index = False)
 test_df.to_csv(path / test_name, sep = "\t", index = False)
 
+train_users = len(train_df["user_id:token"].unique())
+test_users = len(test_df["user_id:token"].unique())
+print_dataset_info( train_users , test_users,   dataset_name = "GOWALLA")
 
 ########## LIGHTGCN AMAZON-BOOK
-train_name = "amazonbook.train.inter"
-valid_name = "amazonbook.valid.inter"
-test_name = "amazonbook.test.inter"
+train_name = "amazon-book.train.inter"
+valid_name = "amazon-book.valid.inter"
+test_name = "amazon-book.test.inter"
 
 path = "lightgcn_data/amazon-book"
 path = Path(path)
@@ -136,6 +145,9 @@ train_df.to_csv(path / train_name, sep = "\t", index = False)
 test_df.to_csv(path / valid_name, sep = "\t", index = False)
 test_df.to_csv(path / test_name, sep = "\t", index = False)
 
+train_users = len(train_df["user_id:token"].unique())
+test_users = len(test_df["user_id:token"].unique())
+print_dataset_info( train_users , test_users,   dataset_name = "AMAZON-BOOK")
 
 ############ LIGHTGCN YELP2018 
 train_name = "yelp2018.train.inter"
@@ -153,6 +165,10 @@ path.mkdir(parents=True, exist_ok=True)
 train_df.to_csv(path / train_name, sep = "\t", index = False)
 test_df.to_csv(path / valid_name, sep = "\t", index = False)
 test_df.to_csv(path / test_name, sep = "\t", index = False)
+
+train_users = len(train_df["user_id:token"].unique())
+test_users = len(test_df["user_id:token"].unique())
+print_dataset_info( train_users , test_users,   dataset_name = "AMAZON-BOOK")
 
 print(r"""
   _____   ____   _   _  ______

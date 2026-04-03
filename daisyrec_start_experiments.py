@@ -89,6 +89,10 @@ if __name__ == '__main__':
 
     print("build and train model")
 
+    path = Path("results/daisyrec/"+config["algo_name"]+"/"+config["dataset"]+"/"+"sampling_"+str(config["cand_num"]))
+    ensure_dir(path)
+    config['res_path'] = path
+
     s_time = time.time()
     if config['algo_name'].lower() in ['itemknn', 'puresvd', 'slim', 'mostpop', 'ease']:
         model = model_config[config['algo_name']](config)
@@ -100,7 +104,7 @@ if __name__ == '__main__':
         model = model_config[config['algo_name']](config)
         train_dataset = AEDataset(train_set, yield_col=config['UID_NAME'])
         train_loader = get_dataloader(train_dataset, batch_size=config['batch_size'], shuffle=True, num_workers=4)
-        model.fit(train_loader)
+        model.fit(train_loader, config)
 
     elif config['algo_name'].lower() in ['mf', 'fm', 'neumf', 'nfm', 'ngcf', 'lightgcn']:
         if config['algo_name'].lower() in ['lightgcn', 'ngcf']:
@@ -110,16 +114,14 @@ if __name__ == '__main__':
         train_samples = sampler.sampling()
         train_dataset = BasicDataset(train_samples)
         train_loader = get_dataloader(train_dataset, batch_size=config['batch_size'], shuffle=True, num_workers=4)
-        model.fit(train_loader)
-
+        model.fit(train_loader, config)
     elif config['algo_name'].lower() in ['item2vec']:
         model = model_config[config['algo_name']](config)
         sampler = SkipGramNegativeSampler(train_set, config)
         train_samples = sampler.sampling()
         train_dataset = BasicDataset(train_samples)
         train_loader = get_dataloader(train_dataset, batch_size=config['batch_size'], shuffle=True, num_workers=4)
-        model.fit(train_loader)
-
+        model.fit(train_loader, config)
     else:
         raise NotImplementedError('Something went wrong when building and training...')
     elapsed_time = time.time() - s_time
@@ -141,7 +143,6 @@ if __name__ == '__main__':
     ''' calculating KPIs '''
     logger.info('Save metric@k result to res folder...')
     path = Path("results/daisyrec/"+config["algo_name"]+"/"+config["dataset"]+"/"+"sampling_"+str(config["cand_num"]))
-    
     ensure_dir(path)
     config['res_path'] = path
     print(cal)
